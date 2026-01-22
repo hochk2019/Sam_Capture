@@ -1,0 +1,32 @@
+{
+    "env": {
+        "browser": true,
+        "es2022": true,
+        "webextensions": true,
+        "jest": true,
+        "node": true
+    },
+    "extends": [
+        "eslint:recommended"
+    ],
+    "parserOptions": {
+        "ecmaVersion": 2022,
+        "sourceType": "module"
+    },
+    "rules": {
+        "no-unused-vars": [
+            "warn",
+            {
+                "argsIgnorePattern": "^_"
+            }
+        ],
+        "no-console": "off",
+        "prefer-const": "error",
+        "no-var": "error"
+    },
+    "ignorePatterns": [
+        "lib/",
+        "node_modules/",
+        "dist/"
+    ]
+}

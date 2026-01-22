@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sam Capture - Settings</title>
+    <link rel="stylesheet" href="options.css">
+</head>
+
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Sam Capture Settings</h1>
+            <p class="subtitle">Configure your capture preferences</p>
+        </header>
+
+        <main class="settings-form">
+            <!-- Capture Settings -->
+            <section class="settings-section">
+                <h2>Capture Settings</h2>
+
+                <div class="setting-group">
+                    <label for="quality">Image Quality</label>
+                    <select id="quality">
+                        <option value="100">Maximum (100%)</option>
+                        <option value="92">High (92%)</option>
+                        <option value="80">Medium (80%)</option>
+                        <option value="60">Low (60%)</option>
+                    </select>
+                    <p class="setting-help">Higher quality means larger file sizes</p>
+                </div>
+
+                <div class="setting-group">
+                    <label for="renderDelay">Render Delay</label>
+                    <div class="input-with-unit">
+                        <input type="number" id="renderDelay" min="0" max="2000" step="50" value="100">
+                        <span class="unit">ms</span>
+                    </div>
+                    <p class="setting-help">Wait time after scrolling for content to render (useful for lazy-loaded
+                        images)</p>
+                </div>
+
+                <div class="setting-group">
+                    <label for="overlap">Overlap</label>
+                    <div class="input-with-unit">
+                        <input type="number" id="overlap" min="0" max="200" step="10" value="50">
+                        <span class="unit">px</span>
+                    </div>
+                    <p class="setting-help">Overlap between captures to avoid missing content (especially with sticky
+                        headers)</p>
+                </div>
+            </section>
+
+            <!-- Output Settings -->
+            <section class="settings-section">
+                <h2>Output Settings</h2>
+
+                <div class="setting-group">
+                    <label for="defaultMode">Default Capture Mode</label>
+                    <select id="defaultMode">
+                        <option value="viewport">Viewport</option>
+                        <option value="fullpage">Full Page</option>
+                        <option value="region">Region</option>
+                    </select>
+                    <p class="setting-help">Default mode when opening the popup</p>
+                </div>
+
+                <div class="setting-group">
+                    <label for="defaultFormat">Default Format</label>
+                    <select id="defaultFormat">
+                        <option value="pdf">PDF</option>
+                        <option value="png">PNG</option>
+                    </select>
+                    <p class="setting-help">Default file format for quick captures using keyboard shortcuts</p>
+                </div>
+
+                <div class="setting-group">
+                    <label for="pdfMode">PDF Mode (Full Page)</label>
+                    <select id="pdfMode">
+                        <option value="single">Single Page (no breaks)</option>
+                        <option value="multi">Multi-Page (page breaks)</option>
+                    </select>
+                    <p class="setting-help">How to generate PDF for full page captures</p>
+                </div>
+
+                <div class="setting-group">
+                    <label for="filenamePattern">Filename Pattern</label>
+                    <input type="text" id="filenamePattern" value="{domain}_{timestamp}"
+                        placeholder="{domain}_{timestamp}">
+                    <p class="setting-help">Available variables: {domain}, {timestamp}, {title}, {date}</p>
+                </div>
+
+                <div class="setting-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="autoOpenEditor">
+                        <span>Open editor after capture</span>
+                    </label>
+                    <p class="setting-help">Automatically open annotation editor after capturing</p>
+                </div>
+            </section>
+
+            <!-- Keyboard Shortcuts -->
+            <section class="settings-section">
+                <h2>Keyboard Shortcuts</h2>
+                <p class="section-note">Customize shortcuts in chrome://extensions/shortcuts</p>
+
+                <div class="shortcut-list">
+                    <div class="shortcut-item">
+                        <span class="shortcut-name">Capture Viewport</span>
+                        <kbd>Ctrl+Shift+V</kbd>
+                    </div>
+                    <div class="shortcut-item">
+                        <span class="shortcut-name">Capture Full Page</span>
+                        <kbd>Ctrl+Shift+F</kbd>
+                    </div>
+                    <div class="shortcut-item">
+                        <span class="shortcut-name">Capture Region</span>
+                        <kbd>Ctrl+Shift+R</kbd>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Import/Export -->
+            <section class="settings-section">
+                <h2>Backup & Restore</h2>
+
+                <div class="backup-actions">
+                    <button id="exportBtn" class="btn btn-secondary">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16"
+                            height="16">
+                            <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
+                            <polyline points="17,8 12,3 7,8" />
+                            <line x1="12" y1="3" x2="12" y2="15" />
+                        </svg>
+                        Export Settings
+                    </button>
+                    <button id="importBtn" class="btn btn-secondary">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16"
+                            height="16">
+                            <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
+                            <polyline points="7,10 12,15 17,10" />
+                            <line x1="12" y1="15" x2="12" y2="3" />
+                        </svg>
+                        Import Settings
+                    </button>
+                    <input type="file" id="importFile" accept=".json" hidden>
+                </div>
+            </section>
+
+            <!-- Actions -->
+            <section class="actions">
+                <button id="saveBtn" class="btn btn-primary">Save Settings</button>
+                <button id="resetBtn" class="btn btn-secondary">Reset to Defaults</button>
+            </section>
+
+            <!-- Status -->
+            <div id="status" class="status" hidden></div>
+        </main>
+
+        <footer class="footer">
+            <p>Sam Capture v2.0.0</p>
+        </footer>
+    </div>
+
+    <script src="options.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sam Capture Pro</title>
+  <link rel="stylesheet" href="popup.css">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <div class="app-container">
+    <!-- Main Content Area -->
+    <main class="content-area">
+
+      <!-- TAB: HOME (Capture Modes) -->
+      <section id="tab-home" class="tab-content active">
+        <header class="tab-header">
+          <div class="brand">
+            <img src="../icons/icon48.png" alt="Logo" class="brand-logo">
+            <span class="brand-name">Sam Capture</span>
+          </div>
+          <button class="icon-btn settings-trigger" id="btn-go-settings" title="Settings">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path
+                d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z">
+              </path>
+            </svg>
+          </button>
+        </header>
+
+        <div class="hero-actions">
+          <button class="action-card" id="btn-capture-viewport">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+              </svg>
+            </div>
+            <div class="card-info">
+              <span class="card-title">Viewport</span>
+              <span class="card-desc">Visible area</span>
+            </div>
+          </button>
+
+          <button class="action-card" id="btn-capture-full">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path>
+                <polyline points="13 2 13 9 20 9"></polyline>
+              </svg>
+            </div>
+            <div class="card-info">
+              <span class="card-title">Full Page</span>
+              <span class="card-desc">Scroll & stitch</span>
+            </div>
+          </button>
+
+          <button class="action-card" id="btn-capture-region">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 12V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h7"></path>
+                <line x1="16" y1="19" x2="22" y2="19"></line>
+                <line x1="19" y1="16" x2="19" y2="22"></line>
+                <circle cx="11" cy="11" r="2"></circle>
+              </svg>
+            </div>
+            <div class="card-info">
+              <span class="card-title">Region</span>
+              <span class="card-desc">Select area</span>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <!-- TAB: EDITOR (Annotation) -->
+      <section id="tab-editor" class="tab-content">
+        <header class="editor-header">
+          <button class="icon-btn" id="editor-back">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M19 12H5M12 19l-7-7 7-7" />
+            </svg>
+          </button>
+          <div class="editor-tools">
+            <button class="tool-btn active" data-tool="pen" title="Pen"><svg viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2">
+                <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+                <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+                <path d="M2 2l7.586 7.586"></path>
+                <circle cx="11" cy="11" r="2"></circle>
+              </svg></button>
+            <button class="tool-btn" data-tool="arrow" title="Arrow"><svg viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg></button>
+            <button class="tool-btn" data-tool="text" title="Text"><svg viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2">
+                <polyline points="4 7 4 4 20 4 20 7"></polyline>
+                <line x1="9" y1="20" x2="15" y2="20"></line>
+                <line x1="12" y1="4" x2="12" y2="20"></line>
+              </svg></button>
+            <button class="tool-btn" data-tool="crop" title="Crop"><svg viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2">
+                <path d="M6.13 1L6 16a2 2 0 0 0 2 2h15"></path>
+                <path d="M1 6.13L16 6a2 2 0 0 1 2 2v15"></path>
+              </svg></button>
+            <input type="color" id="tool-color" value="#ff0000">
+          </div>
+          <button class="primary-btn small" id="editor-save">Save</button>
+        </header>
+        <div class="canvas-container" id="canvas-wrapper">
+          <canvas id="editor-canvas"></canvas>
+        </div>
+      </section>
+
+      <!-- TAB: SCANNER -->
+      <section id="tab-scanner" class="tab-content">
+        <header class="tab-header">
+          <h2>Scanner</h2>
+        </header>
+        <div class="scanner-viewport" id="scanner-reader"></div>
+        <div class="scanner-controls">
+          <p class="scanner-instruction">Scan QR/Barcode from...</p>
+          <div class="scanner-actions-grid">
+            <button class="secondary-btn" id="btn-scan-area" title="Select a region on web page">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                style="width:16px;height:16px;margin-right:6px;">
+                <path d="M4 12v-4a2 2 0 012-2h4M16 6h4a2 2 0 012 2v4M20 16v4a2 2 0 01-2 2h-4M8 22H6a2 2 0 01-2-2v-4" />
+              </svg>
+              Scan Area
+            </button>
+            <button class="secondary-btn" id="btn-scan-desktop" title="Share screen/window to scan">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                style="width:16px;height:16px;margin-right:6px;">
+                <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
+                <line x1="8" y1="21" x2="16" y2="21" />
+                <line x1="12" y1="17" x2="12" y2="21" />
+              </svg>
+              Scan Desktop
+            </button>
+          </div>
+          <button class="secondary-btn full-width mt-2" id="scan-file-trigger">Scan Image File</button>
+          <input type="file" id="scan-file-input" accept="image/*" hidden>
+
+          <div id="scan-result" class="scan-result" hidden>
+            <span class="scan-label">Result:</span>
+            <p class="scan-text" id="scan-text-display"></p>
+            <button class="copy-btn" id="scan-copy">Copy</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: GALLERY -->
+      <section id="tab-gallery" class="tab-content">
+        <header class="tab-header">
+          <h2>Gallery</h2>
+          <button class="icon-btn text-danger" id="gallery-clear" title="Clear All">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="3 6 5 6 21 6"></polyline>
+              <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+            </svg>
+          </button>
+        </header>
+        <div class="gallery-grid" id="gallery-grid">
+          <!-- Items injected here -->
+          <div class="empty-state">No captures yet</div>
+        </div>
+      </section>
+
+      <!-- TAB: SETTINGS -->
+      <section id="tab-settings" class="tab-content">
+        <header class="tab-header">
+          <button class="icon-btn" id="settings-back">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M19 12H5M12 19l-7-7 7-7" />
+            </svg>
+          </button>
+          <h2>Settings</h2>
+        </header>
+        <div class="settings-list">
+          <div class="setting-row">
+            <label>Image Format</label>
+            <select id="set-format">
+              <option value="png">PNG</option>
+              <option value="jpeg">JPEG</option>
+            </select>
+          </div>
+          <div class="setting-row">
+            <label>Auto-Save to PDF</label>
+            <input type="checkbox" id="set-autopdf">
+          </div>
+          <div class="setting-row" style="flex-direction: column; align-items: flex-start; gap: 8px;">
+            <div style="display: flex; justify-content: space-between; width: 100%;">
+              <label>Quality</label>
+              <span id="quality-val" style="font-size: 12px; color: var(--text-muted);">90%</span>
+            </div>
+            <input type="range" id="set-quality" min="50" max="100" value="90" style="width: 100%;">
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-target="tab-home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+          <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+        <span>Capture</span>
+      </button>
+      <button class="nav-item" data-target="tab-scanner">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="7" height="7"></rect>
+          <rect x="14" y="3" width="7" height="7"></rect>
+          <rect x="14" y="14" width="7" height="7"></rect>
+          <rect x="3" y="14" width="7" height="7"></rect>
+        </svg>
+        <span>Scan</span>
+      </button>
+      <button class="nav-item" data-target="tab-gallery">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+          <circle cx="8.5" cy="8.5" r="1.5"></circle>
+          <polyline points="21 15 16 10 5 21"></polyline>
+        </svg>
+        <span>Gallery</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Scripts -->
+  <script src="../lib/jspdf.umd.min.js"></script>
+  <script src="../lib/html5-qrcode.min.js"></script>
+  <script src="popup.js" type="module"></script>
+</body>
+
+</html>
